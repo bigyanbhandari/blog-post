@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+#root {
+  max-width: 1440px;
+  margin: 0 auto;
+  font-family: Outfit;
+}
+
+.ql-toolbar.ql-snow {
+  border-radius: 8px 8px 0 0;
+}
+
+.ql-container {
+  border-radius: 0 0 8px 8px !important;
+  height: 182px !important;
+}
+
+/* external css editor */
+.custom-quill .ql-container {
+  border-radius: 0 0 8px 8px !important;
+  height: 400px !important;
+}
+
+[data-list='ordered'] {
+  list-style-type: decimal;
+  margin-left: 20px;
+}
+
+[data-list='bullet'] {
+  list-style-type: disc;
+  margin-left: 20px;
+}
