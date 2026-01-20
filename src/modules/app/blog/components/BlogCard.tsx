@@ -45,7 +45,7 @@ export const BlogCard = ({
         src={data?.coverImage}
         height={200}
         width={300}
-        className='rounded-md w-full object-cover h-[200px] md:w-[300px]'
+        className='rounded-md w-full object-cover h-[200px]'
       />
 
       {/* Text */}

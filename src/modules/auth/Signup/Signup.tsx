@@ -1,13 +1,14 @@
 import { Button, Tooltip } from '@mui/material';
 import AppInput from '../../../shared/components/Input/AppInput';
 import { useSignup } from './use-signup';
+import { AUTH_ROUTES } from '../../../shared/constants/path';
 
 export default function Signup() {
-  const { formHooks, formSubmit } = useSignup();
+  const { formHooks, formSubmit, navigate } = useSignup();
   const { control } = formHooks;
   return (
     <div className='grid place-content-center py-20 h-full'>
-      <div className='shadow-sm rounded-lg grid grid-cols-2'>
+      <div className='shadow-sm rounded-lg'>
         <form
           onSubmit={formSubmit}
           className='flex flex-col justify-center p-6 gap-4 '
@@ -35,19 +36,13 @@ export default function Signup() {
               control={control}
             />
             <Button variant='contained' type='submit'>
+              Register
+            </Button>
+            <Button onClick={() => navigate(`/${AUTH_ROUTES.LOGIN}`)}>
               Sign In
             </Button>
-            <Button>Register</Button>
           </div>
         </form>
-        <div>
-          <img
-            src='/login-page.png'
-            height={500}
-            width={500}
-            className='h-full object-cover'
-          />
-        </div>
       </div>
     </div>
   );

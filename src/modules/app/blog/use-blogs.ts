@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { useQuery } from '@tanstack/react-query';
 import client from '../../../shared/lib/axios/axios';
-import type { BlogList } from './type';
+import { type BlogList, type PaginatedResponse } from './type';
 import { APP_ROUTES } from '../../../shared/constants/path';
 import { useBlogMutation } from '../create-blog/use-blog-mutation';
 import { useState, type ChangeEvent } from 'react';
@@ -10,14 +10,21 @@ import { useState, type ChangeEvent } from 'react';
 export const useBlogs = () => {
   const navigate = useNavigate();
   const [searchTitle, setSearchTitle] = useState('');
+  const [category, setCategory] = useState<string | null>(null);
   const [query, setQuery] = useState('');
-  console.log(searchTitle);
+  const [page, setPage] = useState<number>(1);
+  const PAGE_SIZE = 9;
   const { isDeleting, deleteBlog } = useBlogMutation();
   const { data, isLoading } = useQuery({
-    queryKey: ['blog', query],
+    queryKey: ['blog', query, category, page],
     queryFn: async () => {
-      const response = await client.get<BlogList[]>('blogs', {
-        params: { title: searchTitle },
+      const response = await client.get<PaginatedResponse<BlogList>>('blogs', {
+        params: {
+          title: searchTitle,
+          category,
+          _page: page,
+          _per_page: PAGE_SIZE,
+        },
       });
       return response?.data;
     },
@@ -42,8 +49,15 @@ export const useBlogs = () => {
   }
 
   const handleSearch = () => {
+    setPage(1);
     setQuery(searchTitle);
   };
+
+  function handleCategory(cat: string) {
+    setPage(1);
+    setCategory(cat === 'all' ? null : cat);
+  }
+
   return {
     data,
     isLoading,
@@ -55,5 +69,10 @@ export const useBlogs = () => {
     onChange,
     searchTitle,
     handleSearch,
+    handleCategory,
+    category,
+    page,
+    setPage,
+    PAGE_SIZE,
   };
 };

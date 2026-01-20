@@ -16,7 +16,6 @@ export const useSignup = () => {
   function onsubmitHandler(data: SignupSchemaType) {
     localStorage.setItem('email', data?.email);
     localStorage.setItem('password', data?.password);
-
     navigate(`/${AUTH_ROUTES.LOGIN}`);
   }
   return {

@@ -14,7 +14,7 @@ const AppLayout: React.FC = () => {
     window.location.reload();
   }
   return (
-    <div className='px-10'>
+    <div className='px-5'>
       <div className='flex justify-end w-full'>
         <Button variant='contained' color='error' onClick={() => logout()}>
           Logout

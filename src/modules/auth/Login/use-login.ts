@@ -16,7 +16,6 @@ export const useLogin = () => {
 
   const { handleSubmit } = formHooks;
   function onsubmitHandler(data: LoginSchemaType) {
-    console.log(data);
     const email = localStorage.getItem('email');
     const password = localStorage.getItem('password');
     if (data?.email === email && data?.password === password) {

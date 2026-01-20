@@ -9,7 +9,7 @@ const AuthLayout: React.FC = () => {
   }
 
   return (
-    <div>
+    <div className='max-w-5xl mx-auto'>
       <Outlet />
     </div>
   );

@@ -8,15 +8,7 @@ export default function Login() {
   const { control } = formHooks;
   return (
     <div className='grid place-content-center py-20 h-full'>
-      <div className='shadow-sm rounded-lg grid grid-cols-2'>
-        <div>
-          <img
-            src='/login-page.png'
-            height={500}
-            width={500}
-            className='h-[500px] object-cover'
-          />
-        </div>
+      <div className='shadow-sm rounded-lg '>
         <form
           onSubmit={formSubmit}
           className='flex flex-col justify-center p-6 gap-4 '
@@ -26,9 +18,11 @@ export default function Login() {
             <p className='text-lg'>Welcome user, please sign in to continue</p>
           </div>
           <div className='flex flex-col gap-4'>
+          <div>
             <Tooltip title={'email:user@yopmail.com'} placement='top-end'>
               <AppInput name='email' label={'Email'} control={control} />
             </Tooltip>
+            </div>
             <AppInput
               name='password'
               label={'Password'}

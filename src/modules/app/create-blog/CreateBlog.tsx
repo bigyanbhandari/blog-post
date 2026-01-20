@@ -4,25 +4,36 @@ import { FileUpload } from '../../../shared/upload/FileUpload';
 import QuillEditor from '../../../shared/components/Input/QuillEditor';
 import AppInput from '../../../shared/components/Input/AppInput';
 import { Button } from '@mui/material';
+import AppSelect from '../../../shared/components/Select/AppSelect';
+import { BLOG_CATEGORIES } from '../../../shared/constants/constant';
 
 const CreateBlog = () => {
   const { formHooks, formSubmit, navigate, isLoading } = useCreateBlog();
-  const { control, watch, reset } = formHooks;
-  console.log(watch('description'));
+  const { control, reset } = formHooks;
   return (
-    <form onSubmit={formSubmit} className='space-y-4 max-w-5xl mx-auto'>
+    <form
+      onSubmit={formSubmit}
+      className='flex flex-col gap-4 max-w-5xl mx-auto py-5'
+    >
       <AppInput name='title' label={'Title'} control={control} />
-      <AppInput name='category' label={'Category'} control={control} />
-      <Controller
-        name='coverImage'
+      <AppSelect
+        name='category'
+        label='Category'
         control={control}
-        render={({ field: { value, onChange }, fieldState: { error } }) => (
-          <div className='w-full'>
-            <FileUpload image={value} setImage={onChange} />
-            <p className='text-red-500 text-xs'>{error?.message}</p>
-          </div>
-        )}
+        options={BLOG_CATEGORIES}
       />
+      <div>
+        <Controller
+          name='coverImage'
+          control={control}
+          render={({ field: { value, onChange }, fieldState: { error } }) => (
+            <div className='w-full'>
+              <FileUpload image={value} setImage={onChange} />
+              <p className='text-red-500 text-xs'>{error?.message}</p>
+            </div>
+          )}
+        />
+      </div>
       <Controller
         name='description'
         control={control}
